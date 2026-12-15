@@ -363,11 +363,11 @@ void AlpicoolBleSelect::control(const std::string &value) {
 
 // --- Climate ---
 
+void AlpicoolClimate::setup() { this->set_supported_custom_presets({"Max", "Eco"}); }
 climate::ClimateTraits AlpicoolClimate::traits() {
   auto traits = climate::ClimateTraits();
   traits.add_supported_mode(climate::CLIMATE_MODE_OFF);
   traits.add_supported_mode(climate::CLIMATE_MODE_COOL);
-  traits.set_supported_custom_presets({"Max", "Eco"});
   traits.set_visual_min_temperature(-20);
   traits.set_visual_max_temperature(20);
   traits.set_visual_temperature_step(1);
