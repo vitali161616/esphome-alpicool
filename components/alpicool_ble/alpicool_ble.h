@@ -167,6 +167,7 @@ class AlpicoolClimate : public climate::Climate, public Component {
  public:
   void set_parent(AlpicoolBle *parent) { this->parent_ = parent; }
 
+  void setup() override;
   climate::ClimateTraits traits() override;
   void control(const climate::ClimateCall &call) override;
 
