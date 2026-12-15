@@ -13,9 +13,9 @@
 namespace esphome {
 namespace alpicool_ble {
 
-static const uint16_t SERVICE_UUID = 0xFFF0;
-static const uint16_t CHAR_WRITE_UUID = 0xFFF1;
-static const uint16_t CHAR_NOTIFY_UUID = 0xFFF4;
+static const uint16_t SERVICE_UUID = 0x1234;
+static const uint16_t CHAR_WRITE_UUID = 0x1235;
+static const uint16_t CHAR_NOTIFY_UUID = 0x1236;
 
 static const uint8_t CMD_QUERY = 0x01;
 static const uint8_t CMD_SET = 0x02;
@@ -167,7 +167,6 @@ class AlpicoolClimate : public climate::Climate, public Component {
  public:
   void set_parent(AlpicoolBle *parent) { this->parent_ = parent; }
 
-  void setup() override;
   climate::ClimateTraits traits() override;
   void control(const climate::ClimateCall &call) override;
 
